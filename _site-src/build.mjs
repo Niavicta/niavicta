@@ -16,7 +16,7 @@ function emit(path,data){
 }
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const bundle=async (name,platform)=>(await build({
-  entryPoints:[src+name+'.jsx'],bundle:true,write:false,platform,minify:true,
+  absWorkingDir:process.cwd(),entryPoints:[src+name+'.jsx'],bundle:true,write:false,platform,minify:true,
   legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}
 })).outputFiles[0].text
 const server={}
