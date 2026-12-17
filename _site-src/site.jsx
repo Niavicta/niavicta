@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react'
+import Testimonials from './Testimonials'
 import Diagram from './Diagram'
 import articles from './articles.json'
 
@@ -15,7 +16,7 @@ const services=[
  ['Regulatory and quality due diligence','From €4,950 per company','We review the regulatory pathway, certificates, technical file and supporting records. Your investment committee receives the gaps and the likely cost of closing them.','Scheduled around your investment decision','Investment'],
  ['Portfolio readiness assessment','From €950 per company','We assess each company, identify its next steps and give the fund or programme a comparative overview of readiness.','For a cohort or fund','Investment']
 ]
-export const routes={home:'index.html',services:'services.html',nianav:'nianav-os.html',resources:'resources.html',journal:'follow-the-journey.html',tool:'medtech-qms-plm-vendor-evaluation.html',about:'about.html',book:'book.html'}
+export const routes={home:'index.html',services:'services.html',nianav:'nianav-os.html',resources:'resources.html',journal:'follow-the-journey.html',tool:'medtech-qms-plm-vendor-evaluation.html',about:'about.html',testimonials:'testimonials.html',book:'book.html'}
 const anchors=['internal-audit','gap-assessment','fractional','supplier-audit','internal-auditor-course','qms-workshop','operations-assessment','workflow-automation','due-diligence','portfolio-readiness']
 const nav=[['services','Services'],['nianav','nianav OS'],['resources','Resources'],['about','About']]
 function Brand({colour=false}){return <a className="brand" href="/" aria-label="Niavicta home"><img src={colour?'brand/niavicta-colour.svg':'brand/niavicta.svg'} alt="Niavicta"/></a>}
@@ -26,7 +27,7 @@ export function Header({page}){
  </div></header>
 }
 export function Footer(){return <footer><div className="wrap foot"><div><div className="co"><Brand colour/><img src="brand/nianav.svg" alt="nianav OS"/></div><div className="tag">Win with intent.<br/>Keep winning <span>by design</span>.</div></div>
- <div>{nav.map(([key,title])=><a key={key} href={routes[key]}>{title}</a>)}</div><div><a href="book.html">Book a call</a><a href="mailto:hello@niavicta.com">hello@niavicta.com</a><span>Utrecht, Netherlands</span></div></div>
+ <div>{nav.map(([key,title])=><a key={key} href={routes[key]}>{title}</a>)}<a href={routes.testimonials}>Testimonials</a></div><div><a href="book.html">Book a call</a><a href={routes.testimonials+'#leave'}>Leave a testimonial</a><a href="mailto:hello@niavicta.com">hello@niavicta.com</a><span>Utrecht, Netherlands</span></div></div>
  <div className="wrap end"><span>© 2026 Niavicta</span><a target="_blank" rel="noreferrer" href="privacy.html">Privacy &amp; cookies</a></div></footer>}
 function Link({to,children,alt=false}){return <a className={'button'+(alt?' outline':'')} href={to==='book/partner'?'book.html?topic=partner':routes[to]}>{children}</a>}
 function Accordion({list,compact=false}){
@@ -111,7 +112,7 @@ function Book({id}){
 export function View({page,id}){
  const article=articles.find(a=>a.slug===page)
  if(article)return <Article article={article}/>
- const Screen={home:Home,services:Services,book:Book,nianav:Product,resources:Resources,journal:Resources,about:About,tool:Tool}[page]
+ const Screen={home:Home,services:Services,book:Book,nianav:Product,resources:Resources,journal:Resources,about:About,testimonials:Testimonials,tool:Tool}[page]
  if(!Screen)throw Error('Missing template for '+page)
  return <Screen id={id}/>
 }

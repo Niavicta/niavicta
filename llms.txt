@@ -51,6 +51,8 @@ Key facts:
 - [FAQ](https://niavicta.com/faq.html): Common questions about nianav OS, answered plainly.
 - [All questions](https://niavicta.com/all-questions.html): The full, searchable question library.
 
+[Testimonials](https://niavicta.com/testimonials.html) lets clients read approved accounts of working with Niavicta and submit feedback for review.
+
 ## Follow the journey
 - [Move the line](https://niavicta.com/move-the-line.html): If we're all reading the same clause of ISO 13485, why are we each translating it into a procedure from scratch?
 - [I'll believe it when I see it.](https://niavicta.com/ill-believe-it-when-i-see-it.html): The best way to prepare for the future is to create it. Ours is one where compliance is part of daily practice by design.
