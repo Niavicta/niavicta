@@ -5,6 +5,12 @@ import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
+import {validateEntry} from './testimonials.mjs'
+const sample={id:'test-0001',credit:'anonymous',quote:'Example for validation only.',rating:4}
+validateEntry(sample)
+for(const extra of [{private:'hidden'},{credit:'named'},{rating:6},{name:'hidden'},{work:'hidden'},{email:'hidden'},{quote:'https://example.org'}]){
+  assert.throws(()=>validateEntry({...sample,...extra}))
+}
 const check=process.argv.includes('--check'),src='_site-src/'
 const read=p=>readFileSync(p,'utf8').replace(/\r\n/g,'\n')
 const changed=[]
@@ -74,7 +80,7 @@ for(const [file,page] of pages){
   const post=articles.find(a=>a.slug===page)
   const meta=post?articleHead(post,root+file):read(file).split('<!--/SEO-->')[0]+'<!--/SEO-->'
   const book=page==='book'
-  const interactive=['home','book','nianav','services','resources','journal'].includes(page)
+  const interactive=['home','book','nianav','services','resources','journal','testimonials'].includes(page)
   const active=post||page==='tool'||page==='journal'?'resources':page
   const result=[meta,'<link rel="icon" href="brand/mark.svg" type="image/svg+xml">',
     '<link rel="preload" href="dirs/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>',
