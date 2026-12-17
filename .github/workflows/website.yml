@@ -21,3 +21,10 @@ jobs:
       - run: python check-image-usage.py
         env:
           PYTHONUTF8: '1'
+      - name: Install browser test driver
+        run: npm install --prefix _site-src --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Check desktop and mobile layouts and interactions in Chrome
+        run: node _site-src/browser-test.mjs
+      - name: Verify the deployed release on niavicta.com
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node _site-src/live-test.mjs
