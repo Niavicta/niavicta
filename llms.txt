@@ -52,6 +52,7 @@ Key facts:
 - [All questions](https://niavicta.com/all-questions.html): The full, searchable question library.
 
 ## Follow the journey
+- [Move the line](https://niavicta.com/move-the-line.html): If we're all reading the same clause of ISO 13485, why are we each translating it into a procedure from scratch?
 - [I'll believe it when I see it.](https://niavicta.com/ill-believe-it-when-i-see-it.html): The best way to prepare for the future is to create it. Ours is one where compliance is part of daily practice by design.
 - [The best gym won't give you a program.](https://niavicta.com/the-best-gym-wont-give-you-a-program.html): The system is the gym. Your process is the program. Define the program first, and the system has something to carry.
 - [Nobody told you you're playing baseball.](https://niavicta.com/nobody-told-you-youre-playing-baseball.html): Resistance to the quality system usually comes from a missing explanation. Give every new person the rules of the game on day one, and the system becomes something they can play in.
