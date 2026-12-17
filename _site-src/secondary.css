@@ -1,0 +1,14 @@
+/* Retain the content layout and controls on existing detail pages. */
+body{color:var(--ink);background:white;--font:"DM Sans",Arial,sans-serif;--mono:var(--font);--teal-deep:var(--teal);--radius:0}
+header .wrap,footer .wrap{padding-inline:0;max-width:none}
+header,footer{font-family:var(--font);line-height:normal;letter-spacing:normal;color:var(--ink)}
+header{background:white}
+header a,footer a{text-decoration:none}
+.existing .page-hero h1{font-family:var(--font);font-weight:300;letter-spacing:-.055em}
+.existing h1 em,.existing h2 em{font-style:normal;color:inherit;font-weight:700}
+.existing .card,.existing .btn,.existing .matcher,.existing .mq-opt{border-radius:0;box-shadow:none}
+.existing .btn.p{background:var(--ink);color:white}
+.existing .container,.existing .page-hero .inner{width:min(86%,1350px);max-width:none;margin-inline:auto;padding-inline:0}
+.existing .prose a:hover{color:var(--teal)}
+@media(max-width:1100px){.existing .container,.existing .page-hero .inner{width:89%}}
+@media(max-width:760px){.existing .container,.existing .page-hero .inner{width:88%}}

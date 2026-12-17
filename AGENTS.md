@@ -1,105 +1,31 @@
-# AGENTS.md
+# Publishing niavicta.com
 
-Guidance for any AI/coding agent editing this repository.
+GitHub Pages serves the root of main at https://niavicta.com. Work from current main on a branch and open a pull request. A merge publishes immediately. Keep CNAME in place. Never publish a private draft, vault export, preview file, local cache or node_modules.
 
-This is a static, dependency-free site (plain HTML/CSS/JS, no build step) served
-via GitHub Pages at https://niavicta.com. `main` is the live branch: whatever
-lands on `main` deploys. Work on a branch and open a PR unless told otherwise.
+## Publish an article
 
-## Images — always use the image bank
+1. Confirm final publication approval after editing and SEO/GEO review. An idea, an inbox candidate or a scheduled draft alone does not authorise publishing. The approved Markdown draft in the private vault is the authority for the words.
+2. Set website-path (a lowercase slug ending in .html), canonical-url and publish-date in its frontmatter. Add or update the matching public entry in _site-src/articles.json in newest-first order. Use only the approved slug, title, lead, kind (Founder Insights, Founder Diaries or As We Grow), date (5 December 2026 format), author, public body and optional bank image path. For revisions set updated to the ISO modification date. Include only public prose, never the source notes. Use p, h2, em, strong, ul, ol, li and plain links. No embedded scripts, custom styles or copied page layouts.
+3. On the Windows publishing machine with Node 22 or newer and Python 3, run the following from the repository root. The lockfile uses the Windows x64 esbuild binary. The vault is only needed for the local preflight.
 
-When a page or blog post needs a photo or diagram:
-
-1. Read `dirs/img/image-bank.json` and pick the image whose `description` and
-   `tags` best match the content. Respect `use` (hero / inline / thumbnail) and
-   `orientation`.
-2. Insert it with the site's standard `<img src="dirs/img/…" alt="…">` markup,
-   using the catalogued `alt` text. Full snippets and the hero-figure pattern
-   are in `dirs/img/README.md`.
-3. If nothing fits, say the piece needs a new image and describe it. Do not
-   force a weak match.
-
-To add a new image: drop it in `dirs/img/`, run `python build-image-bank.py`,
-then fill in the new entry's `description`, `tags`, `use`, and `alt`.
-
-### Do not reuse the same photo everywhere — check the counts
-
-The bank is large and most of it sits unused, while a handful of images kept
-turning up on page after page. Before you pick an image, and again before you
-push, run:
-
-```bash
-python check-image-usage.py          # report; --strict to fail on overuse
+```powershell
+npm ci --prefix _site-src --no-audit --no-fund
+npm run preflight --prefix _site-src
+python -m http.server 8080 --bind 127.0.0.1
 ```
 
-It counts real `src` / `srcset` / CSS `url()` references across every page, and
-prints four things: coverage (how much of the bank is in use), any image on more
-than two pages, the unused images with their descriptions, and anything
-referenced but missing from the bank.
+Open http://127.0.0.1:8080/ and check the article, its index links, desktop and phone layouts, the animation, booking and downloads. The generator updates the homepage, Resources, Follow the Journey, article pages, metadata, structured data, sitemap and llms.txt. It produces static HTML at real URLs. Verify the article's source draft is counted by check-post-sync.py, which scans content/blog and posted recursively. Resolve differences against the approved draft. The checker never moves drafts. File a draft under posted and mark it published only after verifying the live URL.
 
-- **Shop from the unused list first.** That section exists so you can pick a
-  fresh image instead of reaching for the familiar one.
-- **Two pages is the soft ceiling** for a photo. Go past it only deliberately,
-  and say why. Author portraits under `dirs/img/team/` are exempt: every post
-  carries its author's face, that is the pattern.
-- If nothing in the bank fits, say the piece needs a new image and describe the
-  shot. Do not force a weak match, and do not settle for the overused one.
+4. Commit both source and generated output. In the pull request check the diff, the vault comparison, image report and the clean rebuild using npm test --prefix _site-src. Merge only the reviewed revision. Verify the deployment status and the affected URLs on the custom domain. To roll back, revert the release commit on a branch and review the resulting pull request. Never reset shared history.
 
-## Publishing or editing a blog post — check sync before you push
+## Shared design
 
-**The vault draft is the source of truth for the words.** Chani edits the
-markdown draft in the brain vault (`content/blog/*.md`); the page here is a
-separate hand-published HTML file. Nothing syncs them automatically, so an edit
-in the vault can silently fail to reach the live page. This has happened.
+Edit _site-src/site.jsx and _site-src/style.css. The shared header is navy. The footer has the full-colour pyramid and both lines of the tagline in DM Sans 700. Only “by design” is teal, with the full stop navy. Use #4ABCAC via var(--teal) for accents and hover. Keep the white background, navy type, thin rules, square corners and restrained motion. Keep the six labels, pause control, reduced motion and final nianav OS artwork. The teal orbit dot is the only dot above the i. Use the corrected vectors in brand/. Calendar controls live in _site-src/appointments.html and calendar.css. Preserve the two existing Microsoft Bookings links, quiz and workbook.
 
-Before pushing any change to a post, run:
+Use a shared component for each new page, register its route and add canonical metadata, sitemap and llms.txt entries. Core pages keep their existing metadata up to the SEO end marker. Edit article metadata in the data file. For existing specialist pages listed in detail-pages.json, edit their main content in place and use secondary.css for shared adjustments. Do not copy the old navigation, footer, inline styling or start a new standalone HTML page. The build owns the shared shell and rejects unregistered pages. Use npm test for public checks without private data. Never copy the vault into CI.
 
-```bash
-python check-post-sync.py
-```
+## Image policy
 
-It pairs each vault draft to its page via the draft's `website-path:`
-frontmatter field, compares the `## Draft` body against the page's
-`<div class="prose article">` paragraphs, and exits non-zero on any drift,
-naming the paragraph and showing where the wording diverges.
+Read dirs/img/README.md and dirs/img/image-bank.json first. Match subject, orientation and use. Run python check-image-usage.py before selection and after editing. Prefer unused images and keep a photo to two pages unless there is a specific reason. Founder portraits are exempt. Use the catalogue alt text. If nothing fits, specify the missing asset. Add new assets through build-image-bank.py and complete their catalogue fields. Preserve author credit and keep inline media within the reading column.
 
-Run `python check-image-usage.py` alongside it, so a new post does not quietly
-put a third or fourth copy of the same photo on the site.
-
-- **Exit 0** — every published post matches its draft. Safe to push.
-- **Exit 1** — reconcile first. Take the vault draft's wording as correct unless
-  Chani says otherwise, update the HTML, and re-run until it passes.
-
-When you publish a new post, set `website-path:` (and `canonical-url:`) in the
-draft's frontmatter, or the checker cannot see the post and will skip it.
-
-## Blog post layout — author avatar and image styling
-
-Every blog post's hero carries a large circular black-and-white portrait of
-its author in the right-hand grid column, next to the title, from
-`dirs/img/team/` (`chani-bw.png` for Chani Galgut, `jasmine-bw.png` for
-Jasmine Beukema). The pattern, as the second child of the page-hero's
-`.inner.grid`:
-
-```html
-<div class="hero-portrait" data-reveal>
-  <img src="dirs/img/team/chani-bw.png" alt="Chani Galgut, founder of Niavicta">
-</div>
-```
-
-Post images stay inside the reading column: the hero uses
-`<figure class="article-hero">`, inline images inherit the `.prose.article img`
-rule, and `.prose.article` is centered with `margin:0 auto`. Copy the `<style>`
-block from `you-dont-lose-your-work-to-ai.html` (the reference post) when
-creating a new post. Never full-bleed an image beside the 720px text column.
-
-## Content voice
-
-Brand copy follows the Niavicta voice rules: no em dashes, affirmative framing,
-short paragraphs, plain English, active voice. Blog posts carry the standard
-site chrome (header, footer, SEO block, structured data). See
-`follow-the-journey.html` and any post under it for the pattern.
-
-## After changing pages
-
-Keep `sitemap.xml` and `llms.txt` in sync when you add or remove a page.
+Use plain active English, short paragraphs and the Niavicta house voice. Preserve approved wording.
