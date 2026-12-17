@@ -1,9 +1,5 @@
 # Niavicta
 
-Marketing site for **Niavicta** and **nianav OS**, the operating system for regulated startups.
+The production website at https://niavicta.com uses static HTML, local assets and React for interactive sections. GitHub Pages serves the checked-in output from main. The approved design and publishing instructions live in [AGENTS.md](AGENTS.md).
 
-Static and dependency-free: plain HTML, CSS, and JavaScript. No build step, no framework, and no third-party scripts. Every font, image, and script is self-hosted. Served via GitHub Pages at https://niavicta.com.
-
-## Image bank
-
-Reusable photos and diagrams live in `dirs/img/`, catalogued in `dirs/img/image-bank.json` so pages and blog posts can be illustrated by searching descriptions and tags rather than filenames. Before adding an image to any page or post, read `dirs/img/README.md` — it explains how to pick an image, the markup to use, and how to add new ones (drop the file in `dirs/img/`, run `python build-image-bank.py`, fill in the description and tags).
+The build source is in [_site-src](_site-src). Change the shared template and content there, run the publishing preflight, then commit the source with its generated files. No runtime package installation or external fonts are required on the web server. The [image catalogue](dirs/img/README.md) covers reusable photography and figures.

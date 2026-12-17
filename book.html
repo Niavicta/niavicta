@@ -104,128 +104,17 @@
 }
 </script>
 <!--/SEO-->
-<link rel="stylesheet" href="dirs/_fonts.css">
-<link rel="stylesheet" href="console.css">
-<link rel="stylesheet" href="site-chrome.css">
-<link rel="stylesheet" href="auditor-quiz.css">
-<style>
-  .founders-hero{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:20px}
-  .fh-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;align-items:end}
-  .fh-photos figure{margin:0;text-align:center}
-  .fh-photos img{width:100%;height:320px;object-fit:contain;object-position:bottom center;display:block}
-  .fh-photos figcaption{padding:14px 0 0}
-  .fh-photos figcaption b{display:block;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
-  .fh-photos figcaption span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:#2E9E8B;margin-top:3px}
-  .fh-badge{align-self:center;margin-bottom:16px;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#0E2240;background:#4FB3A2;padding:5px 12px;border-radius:5px;font-weight:600}
-  .offer{display:flex;flex-direction:column;gap:12px;scroll-margin-top:110px}
-  .offer .price{font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.1}
-  .offer .price small{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
-  .offer .for{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0}
-  .offer ul{margin:4px 0 0}
-  .offer .offer-cta{margin-top:auto;padding-top:10px}
-  .offer.free{background:#EAF6F3}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.steps{grid-template-columns:1fr}}
-  .step{border:1px solid var(--line-strong);border-radius:10px;padding:20px;background:var(--paper)}
-  .step b{display:block;font-size:15.5px;color:var(--ink);margin:6px 0 6px;letter-spacing:-0.01em}
-  .step p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
-  .step .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold)}
-  .vatnote{font-size:12.5px;color:var(--muted);margin-top:16px}
-  .vatnote a{color:#2E9E8B;font-weight:600}
-  #who .card li{color:rgba(255,255,255,0.86)}
-  #who .card h3{color:#fff}
-  .faq-list details{border-bottom:1px solid var(--line-strong);padding:16px 18px}
-  .faq-list summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15.5px;list-style:none}
-  .faq-list summary::-webkit-details-marker{display:none}
-  .faq-list p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ink-soft)}
-  .book-frame{width:100%;min-height:900px;border:0;border-radius:12px;background:#fff}
-  .skip{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
-  .skip a{color:#2E9E8B;font-weight:600}
-  #book{scroll-margin-top:90px}
-  .book-fallback{max-width:640px;background:#fff;border:1px solid var(--line-strong);border-radius:14px;padding:30px}
-</style>
-</head>
-<body data-screen-label="Book a call">
-
-<!-- announcement strip -->
-<div class="strip"><div class="wrap"><span>ISO 13485 audits, MDR gap assessments and fractional QA/RA for medtech.</span><a href="book.html">Book a 20-minute call &rsaquo;</a></div></div>
-
-<!-- header -->
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg class="lk" viewBox="0 0 190 48" fill="none" aria-label="Niavicta">
-        <g transform="translate(4 4)">
-          <path d="M20 8 L11 20" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M20 8 L29 20" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M11 20 L20 32" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M29 20 L20 32" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path>
-          <path d="M11 20 L6 28" stroke="#4FB3A2" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path><path d="M29 20 L34 28" stroke="#4FB3A2" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path>
-          <circle cx="6" cy="28" r="2.5" fill="#1F3A5F" opacity="0.7"></circle><circle cx="34" cy="28" r="2.5" fill="#1F3A5F" opacity="0.7"></circle><circle cx="11" cy="20" r="3" fill="#1F3A5F"></circle><circle cx="29" cy="20" r="3" fill="#1F3A5F"></circle><circle cx="20" cy="32" r="4" fill="#4FB3A2"></circle><circle cx="20" cy="8" r="4" fill="#4FB3A2"></circle>
-        </g>
-        <text x="56" y="31" fill="#0E2240" font-family="DM Sans, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6">Niavicta</text>
-      </svg>
-      <span class="prod"><b>nianav</b> OS</span>
-    </a>
-    <nav>
-      <div class="navitem"><a class="nav-a" href="services.html">Services <span class="cv"></span></a>
-        <div class="dd"><div class="panel">
-          <a class="h" href="services.html">Services and prices</a>
-          <a href="iso-13485-internal-auditor-medtech-netherlands.html">ISO 13485 internal audit</a>
-          <a href="services.html#gap-assessment">MDR gap assessment</a>
-          <a href="services.html#fractional">Fractional QA/RA lead</a>
-          <a href="supplier-audits.html">Supplier audits</a>
-          <a href="operations-and-systems.html">Operations and systems</a>
-          <a href="investors-and-incubators.html">Investors and incubators</a>
-          <a href="training.html">Training</a>
-          <a href="book.html">Book a 20-minute call</a>
-        </div></div>
-      </div>
-      <div class="navitem"><a class="nav-a" href="nianav-os.html">nianav OS <span class="cv"></span></a>
-        <div class="dd"><div class="panel">
-          <a class="h" href="nianav-os.html">nianav OS, our software</a>
-          <a href="software.html">What it replaces</a>
-          <a href="nianav-os.html#how-it-works">How it works</a>
-          <a href="agentic-era.html">AI with a human in charge</a>
-          <a href="build-with-us.html">Become a design partner</a>
-          <a href="follow-the-journey.html">Follow the journey</a>
-        </div></div>
-      </div>
-      <div class="navitem"><a class="nav-a" href="resources.html">Resources <span class="cv"></span></a>
-        <div class="dd"><div class="panel">
-          <a class="h" href="resources.html">All resources</a>
-          <a href="resources.html?type=template">Templates</a>
-          <a href="medtech-qms-plm-vendor-evaluation.html">QMS &amp; PLM vendor evaluation</a>
-          <a href="faq.html">FAQs</a>
-        </div></div>
-      </div>
-      <div class="navitem"><a class="nav-a" href="about.html">About <span class="cv"></span></a>
-        <div class="dd"><div class="panel">
-          <a class="h" href="about.html">About Niavicta</a>
-          <a href="about.html#origin">The origin</a>
-          <a href="other-services.html#find-auditor">Meet the auditors</a>
-          <a href="sources.html">Sources</a>
-          <a href="privacy.html">Privacy &amp; cookies</a>
-        </div></div>
-      </div>
-    </nav>
-    <div class="spacer"></div>
-    <a class="hcta" href="book.html">Book a call</a>
-    <button class="navtoggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<main>
-  <section class="page-hero">
-    <div class="inner">
-      <div data-reveal>
-        <div class="eyebrow">Free 20-minute call</div>
-        <h1>Book a call with a <em>lead auditor</em>.</h1>
-        <p class="lede">Answer six quick questions and we match you with the right one of us. Or skip straight to a time that suits you. Internal audits, gap assessments, fractional QA/RA, or a question you want answered.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="quiz" style="background:#e8eef4">
-    <div class="container">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<link rel="preload" href="dirs/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="auditor-quiz.css?v=96236ad3e366">
+<link rel="stylesheet" href="design.css?v=d49a1947cb97">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="Niavicta home"><img src="brand/niavicta.svg" alt="Niavicta"/></a><nav id="links"><a href="services.html">Services</a><a href="nianav-os.html">nianav OS</a><a href="resources.html">Resources</a><a href="about.html">About</a></nav><a href="book.html" class="book">Book a call</a><button type="button" class="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span></span><span></span></button></div></header>
+<main><div id="view" data-page="book" class="enter">
+<section class="wrap split booking"><div><h1>Book <b>a call.</b></h1><p>Tell us what you’re working on. We’ll arrange a free 20-minute Teams call with one of our lead auditors.</p><div class="actions"><a href="#book" class="button">Pick a time</a><a href="#quiz" class="textlink">Find my auditor</a></div><p><a class="textlink" href="mailto:hello@niavicta.com">hello@niavicta.com</a></p></div><div><label>What would you like to discuss?<select><option selected="">Help me choose</option><option>ISO 13485 internal audit</option><option>MDR and ISO 13485 gap assessment</option><option>Fractional QA/RA lead</option><option>Supplier audit</option><option>Internal auditor course</option><option>Quality system workshop</option><option>Operations assessment and process mapping</option><option>Workflow automation and document control</option><option>Regulatory and quality due diligence</option><option>Portfolio readiness assessment</option><option>Design partnership</option></select></label><label>Anything we should know? (optional)<textarea maxLength="800" placeholder="Your question or preferred time" rows="4"></textarea></label><a class="button" href="mailto:hello@niavicta.com?subject=20-minute%20call%20with%20Niavicta%20%7C%20Help%20me%20choose&amp;body=Hello%20Chani%20and%20Jasmine%2C%0A%0AI%20would%20like%20to%20arrange%20a%2020-minute%20call.%0ATopic%3A%20Help%20me%20choose%0A%0A%0AThank%20you.">Prepare email</a><small>Opens a draft in your email app. You choose when to send it.</small></div></section>
+</div>
+<section class="wrap appointments border" id="quiz">
+    <div class="choices">
       <div class="section-mark">
         <span class="lbl">Step 1 &middot; Who do you need?</span>
         <span class="desc">Under a minute. Then you book with your match.</span>
@@ -235,8 +124,8 @@
     </div>
   </section>
 
-  <section class="band white" id="book">
-    <div class="container">
+  <section class="wrap appointments border" id="book">
+    <div class="choices">
       <div class="section-mark">
         <span class="lbl" id="book-label">Step 2 &middot; Pick a time</span>
         <span class="desc">Twenty minutes, on Teams, free.</span>
@@ -245,94 +134,12 @@
       <p class="vatnote">Prefer to see the prices first? <a href="services.html#services">Services and prices</a>.</p>
     </div>
   </section>
+
 </main>
-<script src="booking.js"></script>
-<script src="auditor-quiz.js"></script>
-<script>
-(function(){
-  var cfg = window.NIAVICTA_BOOKING || { shared:'', person:{} };
-  var slot = document.getElementById('booking-slot');
-  var label = document.getElementById('book-label');
-
-  function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
-
-  function mailHref(p, summary){
-    var to = (p && p.email) || 'hello@niavicta.com';
-    var lines = ['Company:', 'Device class:'];
-    if(summary){ lines.push('What we need: ' + summary.need, '', 'Quiz answers:'); lines = lines.concat(summary.answers); lines.push(''); }
-    else { lines.push('What we need:'); }
-    lines.push('Two times that suit us:');
-    var subject = encodeURIComponent('20-minute QA/RA call' + (p ? ' with ' + p.first : ''));
-    return 'mailto:' + to + '?subject=' + subject + '&amp;body=' + lines.map(encodeURIComponent).join('%0A');
-  }
-
-  function card(key, summary, compact){
-    var people = window.NiavictaQuiz ? window.NiavictaQuiz.PEOPLE : {};
-    var p = people[key];
-    var url = ((cfg.person && cfg.person[key]) || '').trim();
-    var img = '<img src="' + p.img + '" alt="' + esc(p.name) + '" style="width:96px;height:120px;object-fit:contain;object-position:bottom">';
-    var body;
-    if(url){
-      var safe = url.replace(/"/g,'&quot;');
-      body = '<h3 style="margin:0 0 8px">' + (compact ? esc(p.name) : 'Great. Pick a time in ' + esc(p.first) + '’s calendar') + '</h3>'
-        + '<p style="margin:0 0 16px">Twenty minutes on Teams. Your invite arrives straight away.' + (compact ? '' : ' The calendar opens in a new tab.') + '</p>'
-        + '<p style="margin:0"><a class="btn p" href="' + safe + '" target="_blank" rel="noopener">Choose a time with ' + esc(p.first) + ' <span class="arrow"></span></a></p>'
-        + (summary ? '<p class="vatnote" style="margin-top:12px">Want ' + esc(p.first) + ' to see your quiz answers before the call? <a href="' + mailHref(p, summary) + '">Send them by email</a>.</p>' : '');
-    } else {
-      body = '<h3 style="margin:0 0 8px">' + (compact ? esc(p.name) : 'Great. Send ' + esc(p.first) + ' two times that suit you') + '</h3>'
-        + '<p style="margin:0 0 16px">Tell ' + esc(p.first) + ' your company, your device class and two times that work for you. You get a Teams invite within one working day.' + (summary ? ' Your quiz answers are already in the email.' : '') + '</p>'
-        + '<p style="margin:0"><a class="btn p" href="' + mailHref(p, summary) + '">Email ' + esc(p.first) + ' <span class="arrow"></span></a></p>';
-    }
-    return '<div class="book-fallback" style="display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start">' + img + '<div>' + body + '</div></div>';
-  }
-
-  function showBooking(key, summary){
-    var people = window.NiavictaQuiz ? window.NiavictaQuiz.PEOPLE : {};
-    if(key && people[key]){
-      label.textContent = 'Step 2 · Book your call with ' + people[key].first;
-      slot.innerHTML = card(key, summary, false);
-    } else {
-      label.textContent = 'Step 2 · Pick who you would like to speak to';
-      slot.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">' + card('chani', null, true) + card('jasmine', null, true) + '</div>';
-    }
-  }
-
-  if(window.NiavictaQuiz){
-    window.NiavictaQuiz.mount(document.getElementById('matcher'), {
-      onBook: function(key, summary){
-        showBooking(key, summary);
-        document.getElementById('book').scrollIntoView({ behavior:'smooth', block:'start' });
-      }
-    });
-  }
-  document.getElementById('skip-quiz').addEventListener('click', function(){ showBooking(null, null); });
-
-  var m = /[?&]with=(chani|jasmine)/.exec(location.search);
-  showBooking(m ? m[1] : null, null);
-  if(m){ setTimeout(function(){ document.getElementById('book').scrollIntoView({ block:'start' }); }, 50); }
-})();
-</script>
-<footer class="site">
-  <div class="wrap">
-    <div class="cols">
-      <div class="col">
-        <svg class="lk" viewBox="0 0 190 48" fill="none" aria-label="Niavicta"><g transform="translate(4 4)">
-          <path d="M20 8 L11 20" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M20 8 L29 20" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M11 20 L20 32" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path><path d="M29 20 L20 32" stroke="#4FB3A2" stroke-width="2" stroke-linecap="round"></path>
-          <path d="M11 20 L6 28" stroke="#4FB3A2" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path><path d="M29 20 L34 28" stroke="#4FB3A2" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path>
-          <circle cx="6" cy="28" r="2.5" fill="#1F3A5F" opacity="0.7"></circle><circle cx="34" cy="28" r="2.5" fill="#1F3A5F" opacity="0.7"></circle><circle cx="11" cy="20" r="3" fill="#1F3A5F"></circle><circle cx="29" cy="20" r="3" fill="#1F3A5F"></circle><circle cx="20" cy="32" r="4" fill="#4FB3A2"></circle><circle cx="20" cy="8" r="4" fill="#4FB3A2"></circle>
-        </g><text x="56" y="31" fill="#0E2240" font-family="DM Sans, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6">Niavicta</text></svg>
-        <p class="tag">One system for how a regulated company actually runs. Built in Utrecht.</p>
-      </div>
-      <div class="col"><h4>Services</h4><a href="services.html">Services and prices</a><a href="services.html#internal-audit">Internal audit</a><a href="services.html#gap-assessment">Gap assessment</a><a href="services.html#fractional">Fractional QA/RA</a><a href="book.html">Book a call</a></div>
-      <div class="col"><h4>Product</h4><a href="nianav-os.html">nianav OS</a><a href="software.html">What it replaces</a><a href="agentic-era.html">Agentic era</a></div>
-      <div class="col"><h4>Company</h4><a href="about.html">About</a><a href="other-services.html">Systems consulting</a>
-          <a href="iso-13485-internal-auditor-medtech-netherlands.html">Medtech internal auditors</a><a href="faq.html">FAQ</a><a href="sources.html">Sources</a><a href="privacy.html">Privacy &amp; cookies</a><a href="mailto:hello@niavicta.com">Contact</a></div>
-      <div class="col"><h4>Get started</h4><a href="book.html">Book a 20-minute call</a><a href="mailto:hello@niavicta.com">Email us</a></div>
-    </div>
-    <div class="legal"><span>&copy; 2026 Niavicta &middot; Utrecht, NL</span><span>Win with <a href="visual-model.html" style="color:inherit;text-decoration:none">intent</a>. Keep winning by design.</span></div>
-  </div>
-</footer>
-
-<script src="console-home.js"></script>
-</body>
-</html>
+<footer><div class="wrap foot"><div><div class="co"><a class="brand" href="/" aria-label="Niavicta home"><img src="brand/niavicta-colour.svg" alt="Niavicta"/></a><img src="brand/nianav.svg" alt="nianav OS"/></div><div class="tag">Win with intent.<br/>Keep winning <span>by design</span>.</div></div><div><a href="services.html">Services</a><a href="nianav-os.html">nianav OS</a><a href="resources.html">Resources</a><a href="about.html">About</a></div><div><a href="book.html">Book a call</a><a href="mailto:hello@niavicta.com">hello@niavicta.com</a><span>Utrecht, Netherlands</span></div></div><div class="wrap end"><span>© 2026 Niavicta</span><a target="_blank" rel="noreferrer" href="privacy.html">Privacy &amp; cookies</a></div></footer>
+<script defer src="menu.js"></script>
+<script defer src="site.js?v=daa4ff85f7ca"></script>
+<script defer src="booking.js"></script>
+<script defer src="auditor-quiz.js"></script>
+<script defer src="appointments.js"></script>
+</body></html>

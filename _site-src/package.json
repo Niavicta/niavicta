@@ -1,0 +1,16 @@
+{
+  "name": "niavicta-site",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check",
+    "preflight": "npm run build && npm test && python ../check-post-sync.py && python ../check-image-usage.py"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

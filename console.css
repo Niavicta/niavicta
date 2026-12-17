@@ -2,7 +2,7 @@
 :root{
     --bg:#F4F6FA; --paper:#FFFFFF;
     --ink:#0E2240; --ink-deep:#081529; --ink-soft:#1F3A5F; --muted:#5B6F82;
-    --teal:#4FB3A2; --teal-deep:#2A8576; --teal-soft:#E8F4F1;
+    --teal:#4ABCAC; --teal-deep:#4ABCAC; --teal-soft:#E8F4F1;
     --gold:#D6A24C;
     --line:rgba(14,34,64,0.08); --line-strong:rgba(14,34,64,0.18);
     --font:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;

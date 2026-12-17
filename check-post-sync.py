@@ -2,7 +2,7 @@
 Check that every published blog post on the site still matches its vault draft.
 ------------------------------------------------------------------------------
 Why this exists: the vault markdown draft is where Chani edits. The website is a
-separate, hand-published HTML file. Nothing links them automatically, so an edit
+generated, public HTML file. Nothing links them automatically, so an edit
 in the vault can silently fail to reach the live page (it has happened).
 
 This is the gate. Run it BEFORE pushing any post change:
@@ -10,7 +10,7 @@ This is the gate. Run it BEFORE pushing any post change:
     python check-post-sync.py
 
 How the pairing works:
-  Each vault draft under content/blog/ carries a `website-path:` frontmatter
+  Each vault draft under content/blog/ including posted/ carries a `website-path:` frontmatter
   field naming its page in this repo, e.g.
 
       website-path: you-dont-lose-your-work-to-ai.html
@@ -19,7 +19,7 @@ How the pairing works:
 
 What it compares:
   The draft's `## Draft` section (minus the H1 title) against the <p> paragraphs
-  inside the page's <div class="prose article"> block, paragraph by paragraph.
+  inside the page's <div class="body prose article"> block, paragraph by paragraph.
   Quotes, dashes, entities, and whitespace are normalised, so smart quotes in the
   HTML and straight quotes in the markdown count as equal. Only real wording
   differences are reported.
@@ -29,6 +29,7 @@ Exit codes:
   1 = at least one post has drifted (or a draft points at a missing page)
 """
 
+import json
 import html
 import re
 import sys
@@ -63,7 +64,7 @@ def frontmatter(text: str) -> dict:
 
 def normalise(s: str) -> str:
     """Make markdown and HTML comparable: entities, smart punctuation, spacing."""
-    s = html.unescape(s)
+    s = html.unescape(s).replace("⋆˙⟡", "")  # Decorative end ornament in older drafts
     s = unicodedata.normalize("NFKC", s)
     s = s.replace(" ", " ")                       # nbsp
     s = re.sub(r"[“”„‟]", '"', s)  # smart double quotes
@@ -99,13 +100,14 @@ def draft_paragraphs(md: str):
         if all(line.startswith("- ") for line in lines):  # bullet list: one entry per item
             paras.extend(normalise(line[2:]) for line in lines)
             continue
-        paras.append(normalise(chunk))
+        if normalise(chunk):
+            paras.append(normalise(chunk))
     return paras
 
 
 def html_paragraphs(page: str):
     """Paragraphs inside the article's prose block."""
-    m = re.search(r'<div class="prose article".*?>(.*?)</div>', page, re.S)
+    m = re.search(r'<div class="body prose article".*?>(.*?)</div>', page, re.S)
     if not m:
         return None
     return [normalise(re.sub(r"<[^>]+>", "", p)) for _, p in
@@ -120,6 +122,8 @@ def check(draft_path: Path):
     if not web:
         return "skip", [f"{draft_path.name}: no website-path (unpublished)"]
 
+    if not re.fullmatch(r"[a-z0-9-]+\.html", web):
+        return "fail", [f"{draft_path.name}: invalid website-path"]
     page_path = REPO / web
     if not page_path.exists():
         return "fail", [f"{draft_path.name}: website-path points at missing page '{web}'"]
@@ -129,7 +133,7 @@ def check(draft_path: Path):
         return "fail", [f"{draft_path.name}: no '## Draft' section found"]
     h = html_paragraphs(page_path.read_text(encoding="utf-8"))
     if h is None:
-        return "fail", [f"{web}: no '<div class=\"prose article\">' block found"]
+        return "fail", [f"{web}: no '<div class=\"body prose article\">' block found"]
 
     msgs = []
     if len(d) != len(h):
@@ -147,10 +151,15 @@ def check(draft_path: Path):
 def main():
     if not BLOG_DIR.exists():
         print(f"Vault blog folder not found: {BLOG_DIR}")
-        print("Skipping sync check (run this on a machine with the vault synced).")
-        return 0
+        print("Run preflight with the vault available.")
+        return 1
 
-    drafts = sorted(p for p in BLOG_DIR.glob("*.md") if p.name not in SKIP_DRAFTS)
+    drafts = sorted(p for p in BLOG_DIR.rglob("*.md") if p.name not in SKIP_DRAFTS)
+    expected = {a["slug"] + ".html" for a in json.loads((REPO / "_site-src/articles.json").read_text(encoding="utf-8"))}
+    mapped = [frontmatter(d.read_text(encoding="utf-8")).get("website-path") for d in drafts]
+    if not expected or any(mapped.count(path) != 1 for path in expected):
+        print("Each public article needs one linked draft:", sorted(p for p in expected if mapped.count(p) != 1))
+        return 1
     failed, checked = [], 0
     for d in drafts:
         status, msgs = check(d)
